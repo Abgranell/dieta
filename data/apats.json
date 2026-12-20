@@ -435,7 +435,7 @@
   {
    "id": "S1-5",
    "meal": "sopar",
-   "title": "Noodles d'arròs saltejats amb verdures + feta (Aleix) / gambetes (Arnau)",
+   "title": "Noodles d'arròs saltejats amb verdures i gambetes",
    "menu": 1,
    "day": 4,
    "ing": [
@@ -451,26 +451,16 @@
     [
      "Verdures per saltejar",
      null
-    ]
-   ],
-   "arnau": [
+    ],
     [
      "Gambetes",
      120,
      "g"
     ]
    ],
-   "aleix": [
-    [
-     "Feta",
-     120,
-     "g"
-    ]
-   ],
-   "varNote": "Aleix: 120 g feta · Arnau: 120 g gambetes",
    "pt": {
-    "aleix": "Noodles d'arròs saltejats amb verdures + feta",
-    "arnau": "Noodles d'arròs saltejats amb verdures + gambetes"
+    "arnau": "Noodles d'arròs saltejats amb verdures + gambetes",
+    "aleix": "Noodles d'arròs saltejats amb verdures + gambetes"
    }
   },
   {

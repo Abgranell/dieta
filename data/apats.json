@@ -1,0 +1,1426 @@
+{
+ "version": 1,
+ "catOrder": [
+  "Carn i peix",
+  "Embotit, ous i làctics",
+  "Fruita i verdura",
+  "Pasta, arròs, llegums i pa",
+  "Rebost i preparats"
+ ],
+ "categories": {
+  "Pit de pollastre": "Carn i peix",
+  "Quart de pollastre": "Carn i peix",
+  "Aletes de pollastre": "Carn i peix",
+  "Carn picada": "Carn i peix",
+  "Hamburguesa": "Carn i peix",
+  "Llom": "Carn i peix",
+  "Salmó": "Carn i peix",
+  "Calamars": "Carn i peix",
+  "Gambetes": "Carn i peix",
+  "Gambetes o sípia": "Carn i peix",
+  "Tonyina fresca": "Carn i peix",
+  "Heura": "Carn i peix",
+  "Ous": "Embotit, ous i làctics",
+  "Iogurt": "Embotit, ous i làctics",
+  "Formatge": "Embotit, ous i làctics",
+  "Formatge fresc": "Embotit, ous i làctics",
+  "Formatge (llesques)": "Embotit, ous i làctics",
+  "Formatge cottage (o 200 g fresc batut)": "Embotit, ous i làctics",
+  "Feta": "Embotit, ous i làctics",
+  "Pernil cuit": "Embotit, ous i làctics",
+  "Pernil salat (llesques)": "Embotit, ous i làctics",
+  "Pernil salat (daus)": "Embotit, ous i làctics",
+  "Gall dindi": "Embotit, ous i làctics",
+  "Llom embotit": "Embotit, ous i làctics",
+  "Llet semidesnatada (per cafè)": "Embotit, ous i làctics",
+  "Llet vegetal (per cafè)": "Embotit, ous i làctics",
+  "Fruita": "Fruita i verdura",
+  "Patata": "Fruita i verdura",
+  "Patata (puré)": "Fruita i verdura",
+  "Patata (truita)": "Fruita i verdura",
+  "Moniato": "Fruita i verdura",
+  "Ceba": "Fruita i verdura",
+  "Xampinyons": "Fruita i verdura",
+  "Bolets": "Fruita i verdura",
+  "Tomàquet": "Fruita i verdura",
+  "Espinacs": "Fruita i verdura",
+  "Mongeta verda": "Fruita i verdura",
+  "Pastanaga": "Fruita i verdura",
+  "Carbassó": "Fruita i verdura",
+  "Carbassa": "Fruita i verdura",
+  "Bròquil": "Fruita i verdura",
+  "Pebrot": "Fruita i verdura",
+  "Pebrot (verd i vermell)": "Fruita i verdura",
+  "Alvocat": "Fruita i verdura",
+  "Amanida verda (enciam)": "Fruita i verdura",
+  "Brots d'amanida": "Fruita i verdura",
+  "Espàrrecs verds": "Fruita i verdura",
+  "Carxofes baby": "Fruita i verdura",
+  "All": "Fruita i verdura",
+  "Julivert": "Fruita i verdura",
+  "Pèsols": "Fruita i verdura",
+  "Verdures per saltejar": "Fruita i verdura",
+  "Verdures per guisar": "Fruita i verdura",
+  "Canonges": "Fruita i verdura",
+  "Llenties": "Pasta, arròs, llegums i pa",
+  "Cigrons": "Pasta, arròs, llegums i pa",
+  "Mongeta blanca": "Pasta, arròs, llegums i pa",
+  "Arròs integral": "Pasta, arròs, llegums i pa",
+  "Macarrons": "Pasta, arròs, llegums i pa",
+  "Pasta tricolor": "Pasta, arròs, llegums i pa",
+  "Fideus": "Pasta, arròs, llegums i pa",
+  "Cuscús": "Pasta, arròs, llegums i pa",
+  "Quinoa": "Pasta, arròs, llegums i pa",
+  "Noodles d'arròs": "Pasta, arròs, llegums i pa",
+  "Ñoquis": "Pasta, arròs, llegums i pa",
+  "Pa integral": "Pasta, arròs, llegums i pa",
+  "Pa Wasa": "Pasta, arròs, llegums i pa",
+  "Pa Wasa (torrades)": "Pasta, arròs, llegums i pa",
+  "Wraps": "Pasta, arròs, llegums i pa",
+  "Picatostes": "Pasta, arròs, llegums i pa",
+  "Flocs de civada": "Pasta, arròs, llegums i pa",
+  "Peix en conserva de vidre": "Rebost i preparats",
+  "Gaspatxo": "Rebost i preparats",
+  "Guacamole": "Rebost i preparats",
+  "Escalivada": "Rebost i preparats",
+  "Pisto": "Rebost i preparats",
+  "Brou": "Rebost i preparats",
+  "Olives (rodanxes)": "Rebost i preparats",
+  "Cogombrets en vinagre": "Rebost i preparats",
+  "Oli d'oliva verge extra": "Rebost i preparats",
+  "Fruits secs torrats": "Rebost i preparats",
+  "Llavors": "Rebost i preparats",
+  "Sèsam": "Rebost i preparats",
+  "Crema de cacauet": "Rebost i preparats",
+  "Canyella": "Rebost i preparats",
+  "Xocolata": "Rebost i preparats",
+  "Proteïna en pols": "Rebost i preparats",
+  "Creatina": "Rebost i preparats"
+ },
+ "meals": [
+  {
+   "id": "D1-1",
+   "meal": "dinar",
+   "title": "Llenties saltejades amb ceba i xampinyons + pollastre a la planxa",
+   "menu": 1,
+   "day": 0,
+   "ing": [
+    [
+     "Llenties",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Pit de pollastre",
+     120,
+     "g"
+    ],
+    [
+     "Ceba",
+     null
+    ],
+    [
+     "Xampinyons",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D1-2",
+   "meal": "dinar",
+   "title": "Arròs integral amb daus de tomàquet i peix en conserva de vidre",
+   "menu": 1,
+   "day": 1,
+   "ing": [
+    [
+     "Arròs integral",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Peix en conserva de vidre",
+     120,
+     "g"
+    ],
+    [
+     "Tomàquet",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D1-3",
+   "meal": "dinar",
+   "title": "Cigrons saltejats amb espinacs i dos ous durs",
+   "menu": 1,
+   "day": 2,
+   "ing": [
+    [
+     "Cigrons",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Espinacs",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D1-4",
+   "meal": "dinar",
+   "title": "Mongeta verda amb patata + salmó a la planxa",
+   "menu": 1,
+   "day": 3,
+   "ing": [
+    [
+     "Patata",
+     [
+      300,
+      300,
+      400
+     ],
+     "g"
+    ],
+    [
+     "Salmó",
+     120,
+     "g"
+    ],
+    [
+     "Mongeta verda",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D1-5",
+   "meal": "dinar",
+   "title": "Macarrons amb carn picada + got de gaspatxo",
+   "menu": 1,
+   "day": 4,
+   "ing": [
+    [
+     "Macarrons",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Carn picada",
+     120,
+     "g",
+     "*"
+    ],
+    [
+     "Gaspatxo",
+     1,
+     "got"
+    ]
+   ]
+  },
+  {
+   "id": "D1-6",
+   "meal": "dinar",
+   "title": "Quart de pollastre al forn amb tomàquet, ceba, pastanaga i moniato",
+   "menu": 1,
+   "day": 5,
+   "ing": [
+    [
+     "Quart de pollastre",
+     1,
+     "u"
+    ],
+    [
+     "Moniato",
+     [
+      300,
+      300,
+      400
+     ],
+     "g"
+    ],
+    [
+     "Tomàquet",
+     null
+    ],
+    [
+     "Ceba",
+     null
+    ],
+    [
+     "Pastanaga",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D1-7",
+   "meal": "dinar",
+   "title": "Amanida verda + mongeta blanca + calamars saltejats amb all i julivert",
+   "menu": 1,
+   "day": 6,
+   "ing": [
+    [
+     "Mongeta blanca",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Calamars",
+     120,
+     "g"
+    ],
+    [
+     "Amanida verda (enciam)",
+     null
+    ],
+    [
+     "All",
+     null
+    ],
+    [
+     "Julivert",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S1-1",
+   "meal": "sopar",
+   "title": "Puré de carbassó amb patata + dos ous remenats amb una rodanxa de formatge",
+   "menu": 1,
+   "day": 0,
+   "ing": [
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Formatge (llesques)",
+     1,
+     "u"
+    ],
+    [
+     "Carbassó",
+     null
+    ],
+    [
+     "Patata (puré)",
+     null
+    ]
+   ],
+   "arnau": [
+    [
+     "Picatostes",
+     1,
+     "grapat"
+    ]
+   ],
+   "varNote": "Arnau: + un grapat de picatostes",
+   "pt": {
+    "arnau": "Puré de carbassó amb patata i un grapat de picatostes + dos ous remenats amb una rodanxa de formatge"
+   }
+  },
+  {
+   "id": "S1-2",
+   "meal": "sopar",
+   "title": "Wraps amb guacamole, canonges, tires de pastanaga i heura a la planxa",
+   "menu": 1,
+   "day": 1,
+   "ing": [
+    [
+     "Wraps",
+     [
+      2,
+      2,
+      3
+     ],
+     "u"
+    ],
+    [
+     "Heura",
+     120,
+     "g",
+     "*"
+    ],
+    [
+     "Guacamole",
+     null
+    ],
+    [
+     "Canonges",
+     null
+    ],
+    [
+     "Pastanaga",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S1-3",
+   "meal": "sopar",
+   "title": "Quinoa amb bròquil + llom a la planxa",
+   "menu": 1,
+   "day": 2,
+   "ing": [
+    [
+     "Quinoa",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Llom",
+     120,
+     "g"
+    ],
+    [
+     "Bròquil",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S1-4",
+   "meal": "sopar",
+   "title": "Truita de patates de dos ous + amanida verda",
+   "menu": 1,
+   "day": 3,
+   "ing": [
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Patata (truita)",
+     null
+    ],
+    [
+     "Amanida verda (enciam)",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S1-5",
+   "meal": "sopar",
+   "title": "Noodles d'arròs saltejats amb verdures + feta (Aleix) / gambetes (Arnau)",
+   "menu": 1,
+   "day": 4,
+   "ing": [
+    [
+     "Noodles d'arròs",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Verdures per saltejar",
+     null
+    ]
+   ],
+   "arnau": [
+    [
+     "Gambetes",
+     120,
+     "g"
+    ]
+   ],
+   "aleix": [
+    [
+     "Feta",
+     120,
+     "g"
+    ]
+   ],
+   "varNote": "Aleix: 120 g feta · Arnau: 120 g gambetes",
+   "pt": {
+    "aleix": "Noodles d'arròs saltejats amb verdures + feta",
+    "arnau": "Noodles d'arròs saltejats amb verdures + gambetes"
+   }
+  },
+  {
+   "id": "S1-6",
+   "meal": "sopar",
+   "title": "Ñoquis saltejats amb xampinyons + hamburguesa a la planxa",
+   "menu": 1,
+   "day": 5,
+   "ing": [
+    [
+     "Ñoquis",
+     [
+      160,
+      160,
+      200
+     ],
+     "g"
+    ],
+    [
+     "Hamburguesa",
+     120,
+     "g"
+    ],
+    [
+     "Xampinyons",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S1-7",
+   "meal": "sopar",
+   "title": "Pa integral amb escalivada i truita francesa de dos ous",
+   "menu": 1,
+   "day": 6,
+   "ing": [
+    [
+     "Pa integral",
+     [
+      120,
+      120,
+      150
+     ],
+     "g"
+    ],
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Escalivada",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-1",
+   "meal": "dinar",
+   "title": "Llenties guisades amb verdures i una mica d'arròs",
+   "menu": 2,
+   "day": 0,
+   "ing": [
+    [
+     "Llenties",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Arròs integral",
+     [
+      40,
+      40,
+      50
+     ],
+     "g"
+    ],
+    [
+     "Verdures per guisar",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-2",
+   "meal": "dinar",
+   "title": "Arròs integral saltejat amb bolets + pollastre a la planxa",
+   "menu": 2,
+   "day": 1,
+   "ing": [
+    [
+     "Arròs integral",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Pit de pollastre",
+     120,
+     "g"
+    ],
+    [
+     "Bolets",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-3",
+   "meal": "dinar",
+   "title": "Mongeta blanca amb pisto i dos ous durs",
+   "menu": 2,
+   "day": 2,
+   "ing": [
+    [
+     "Mongeta blanca",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Pisto",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-4",
+   "meal": "dinar",
+   "title": "Pèsols saltejats amb ceba i pebrot + gambetes o sípia",
+   "menu": 2,
+   "day": 3,
+   "ing": [
+    [
+     "Pèsols",
+     [
+      300,
+      300,
+      400
+     ],
+     "g",
+     "†"
+    ],
+    [
+     "Gambetes o sípia",
+     120,
+     "g"
+    ],
+    [
+     "Ceba",
+     null
+    ],
+    [
+     "Pebrot",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-5",
+   "meal": "dinar",
+   "title": "Cuscús amb carbassó, pastanaga i ceba + salmó a la planxa amb romaní",
+   "menu": 2,
+   "day": 4,
+   "ing": [
+    [
+     "Cuscús",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Salmó",
+     120,
+     "g"
+    ],
+    [
+     "Carbassó",
+     null
+    ],
+    [
+     "Pastanaga",
+     null
+    ],
+    [
+     "Ceba",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "D2-6",
+   "meal": "dinar",
+   "title": "Pasta tricolor amb amanida + peix en conserva de vidre",
+   "menu": 2,
+   "day": 5,
+   "ing": [
+    [
+     "Pasta tricolor",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Peix en conserva de vidre",
+     120,
+     "g"
+    ]
+   ],
+   "arnau": [
+    [
+     "Amanida verda (enciam)",
+     null
+    ],
+    [
+     "Olives (rodanxes)",
+     1,
+     "grapat"
+    ]
+   ],
+   "aleix": [
+    [
+     "Brots d'amanida",
+     null
+    ],
+    [
+     "Pastanaga",
+     null
+    ],
+    [
+     "Tomàquet",
+     null
+    ],
+    [
+     "Cogombrets en vinagre",
+     null
+    ]
+   ],
+   "varNote": "Aleix: amanida de brots, pastanaga, tomàquet i cogombrets · Arnau: amanida + un grapat d'olives",
+   "pt": {
+    "aleix": "Pasta tricolor amb amanida (brots, pastanaga, tomàquet, cogombrets en vinagre) + peix en conserva de vidre",
+    "arnau": "Pasta tricolor amb amanida i un grapat de rodanxes d'olives + peix en conserva de vidre"
+   }
+  },
+  {
+   "id": "D2-7",
+   "meal": "dinar",
+   "title": "Hamburguesa a la planxa + patata al caliu + espàrrecs verds",
+   "menu": 2,
+   "day": 6,
+   "ing": [
+    [
+     "Hamburguesa",
+     120,
+     "g"
+    ],
+    [
+     "Patata",
+     [
+      300,
+      300,
+      400
+     ],
+     "g"
+    ],
+    [
+     "Espàrrecs verds",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-1",
+   "meal": "sopar",
+   "title": "Puré de carbassa i pastanaga amb sèsam i picatostes + truita francesa de dos ous amb julivert",
+   "menu": 2,
+   "day": 0,
+   "ing": [
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Picatostes",
+     1,
+     "grapat"
+    ],
+    [
+     "Carbassa",
+     null
+    ],
+    [
+     "Pastanaga",
+     null
+    ],
+    [
+     "Sèsam",
+     null
+    ],
+    [
+     "Julivert",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-2",
+   "meal": "sopar",
+   "title": "Wraps de pebrots saltejats + carn picada",
+   "menu": 2,
+   "day": 1,
+   "ing": [
+    [
+     "Wraps",
+     [
+      2,
+      2,
+      3
+     ],
+     "u"
+    ],
+    [
+     "Carn picada",
+     120,
+     "g"
+    ],
+    [
+     "Pebrot (verd i vermell)",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-3",
+   "meal": "sopar",
+   "title": "Amanida de tomàquet i mig alvocat + quinoa + tonyina a la planxa",
+   "menu": 2,
+   "day": 2,
+   "ing": [
+    [
+     "Quinoa",
+     [
+      80,
+      80,
+      100
+     ],
+     "g"
+    ],
+    [
+     "Tonyina fresca",
+     120,
+     "g"
+    ],
+    [
+     "Alvocat",
+     0.5,
+     "u"
+    ],
+    [
+     "Tomàquet",
+     null
+    ]
+   ],
+   "arnau": [
+    [
+     "Olives (rodanxes)",
+     1,
+     "grapat"
+    ]
+   ],
+   "varNote": "Arnau: + un grapat d'olives",
+   "pt": {
+    "arnau": "Amanida de tomàquet, mig alvocat i un grapat d'olives + quinoa + tonyina a la planxa"
+   }
+  },
+  {
+   "id": "S2-4",
+   "meal": "sopar",
+   "title": "Carxofes baby i patata saltejades amb daus de pernil salat",
+   "menu": 2,
+   "day": 3,
+   "ing": [
+    [
+     "Patata",
+     [
+      300,
+      300,
+      400
+     ],
+     "g"
+    ],
+    [
+     "Pernil salat (daus)",
+     80,
+     "g"
+    ],
+    [
+     "Carxofes baby",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-5",
+   "meal": "sopar",
+   "title": "Sopa de fideus + aletes de pollastre a la planxa o al forn",
+   "menu": 2,
+   "day": 4,
+   "ing": [
+    [
+     "Fideus",
+     [
+      60,
+      60,
+      75
+     ],
+     "g",
+     "†"
+    ],
+    [
+     "Aletes de pollastre",
+     150,
+     "g"
+    ],
+    [
+     "Brou",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-6",
+   "meal": "sopar",
+   "title": "Escalivada + truita de patates de dos ous",
+   "menu": 2,
+   "day": 5,
+   "ing": [
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Escalivada",
+     null
+    ],
+    [
+     "Patata (truita)",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "S2-7",
+   "meal": "sopar",
+   "title": "Entrepà de pa integral amb llom a la planxa",
+   "menu": 2,
+   "day": 6,
+   "ing": [
+    [
+     "Pa integral",
+     [
+      120,
+      120,
+      150
+     ],
+     "g"
+    ],
+    [
+     "Llom",
+     120,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "E1",
+   "meal": "esmorzar",
+   "title": "Iogurt amb civada, llavors, fruita i proteïna",
+   "src": "Dl · Dc · Dv",
+   "ing": [
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Flocs de civada",
+     40,
+     "g"
+    ],
+    [
+     "Llavors",
+     10,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Proteïna en pols",
+     0.5,
+     "scoop"
+    ]
+   ],
+   "pt": {
+    "arnau": "Iogurt amb 40 g de flocs de civada + 10 g de llavors + una peça de fruita + 1/2 scoop de proteïna",
+    "aleix": "Iogurt amb 40 g de flocs de civada + 10 g de llavors + una peça de fruita + 1/2 scoop de proteïna"
+   }
+  },
+  {
+   "id": "E2",
+   "meal": "esmorzar",
+   "title": "Pa integral amb oli + formatge (Aleix) / pernil salat (Arnau) + fruita",
+   "src": "Dimarts",
+   "ing": [],
+   "arnau": [
+    [
+     "Pa integral",
+     90,
+     "g"
+    ],
+    [
+     "Pernil salat (llesques)",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa integral",
+     60,
+     "g"
+    ],
+    [
+     "Formatge",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "varNote": "Aleix: 60 g pa + 40 g formatge · Arnau: 90 g pa + 40 g pernil salat",
+   "pt": {
+    "aleix": "60 g de pa integral amb un rajolí d'oli d'oliva + 40 g de formatge + una peça de fruita",
+    "arnau": "90 g de pa integral amb un rajolí d'oli d'oliva + 40 g de pernil salat + una peça de fruita"
+   }
+  },
+  {
+   "id": "E3",
+   "meal": "esmorzar",
+   "title": "Pa Wasa amb mig alvocat + formatge fresc (Aleix) / gall dindi (Arnau) + fruita",
+   "src": "Dijous",
+   "ing": [],
+   "arnau": [
+    [
+     "Pa Wasa",
+     60,
+     "g"
+    ],
+    [
+     "Alvocat",
+     0.5,
+     "u"
+    ],
+    [
+     "Gall dindi",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa Wasa",
+     40,
+     "g"
+    ],
+    [
+     "Alvocat",
+     0.5,
+     "u"
+    ],
+    [
+     "Formatge fresc",
+     120,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "varNote": "Aleix: 40 g Wasa + 120 g formatge fresc · Arnau: 60 g Wasa + 40 g gall dindi",
+   "pt": {
+    "aleix": "40 g de pa Wasa amb mig alvocat + 120 g de formatge fresc + una peça de fruita",
+    "arnau": "60 g de pa Wasa amb mig alvocat + 40 g de gall dindi + una peça de fruita"
+   }
+  },
+  {
+   "id": "E4",
+   "meal": "esmorzar",
+   "title": "Pa integral amb oli + formatge (Aleix) / llom embotit (Arnau) + fruita",
+   "src": "Dissabte",
+   "ing": [],
+   "arnau": [
+    [
+     "Pa integral",
+     90,
+     "g"
+    ],
+    [
+     "Llom embotit",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa integral",
+     60,
+     "g"
+    ],
+    [
+     "Formatge",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "varNote": "Aleix: 60 g pa + 40 g formatge · Arnau: 90 g pa + 40 g llom embotit",
+   "pt": {
+    "aleix": "60 g de pa integral amb un rajolí d'oli d'oliva + 40 g de formatge + una peça de fruita",
+    "arnau": "90 g de pa integral amb un rajolí d'oli d'oliva + 40 g de llom embotit + una peça de fruita"
+   }
+  },
+  {
+   "id": "E5",
+   "meal": "esmorzar",
+   "title": "Pa integral amb oli + truita francesa de dos ous + fruita",
+   "src": "Diumenge",
+   "ing": [],
+   "arnau": [
+    [
+     "Pa integral",
+     90,
+     "g"
+    ],
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa integral",
+     60,
+     "g"
+    ],
+    [
+     "Ous",
+     2,
+     "u"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "varNote": "Aleix: 60 g pa · Arnau: 90 g pa",
+   "pt": {
+    "aleix": "60 g de pa integral amb un rajolí d'oli d'oliva + truita francesa de dos ous + una peça de fruita",
+    "arnau": "90 g de pa integral amb un rajolí d'oli d'oliva + truita francesa de dos ous + una peça de fruita"
+   }
+  },
+  {
+   "id": "B1",
+   "meal": "berenar",
+   "title": "Formatge cottage o fresc batut amb fruita i fruits secs",
+   "src": "Dl · Dv",
+   "ing": [],
+   "arnau": [
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Fruits secs torrats",
+     15,
+     "g"
+    ],
+    [
+     "Proteïna en pols",
+     1,
+     "scoop"
+    ],
+    [
+     "Creatina",
+     null
+    ]
+   ],
+   "aleix": [
+    [
+     "Formatge cottage (o 200 g fresc batut)",
+     100,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Fruits secs torrats",
+     25,
+     "g"
+    ]
+   ],
+   "varNote": "L'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament",
+   "pt": {
+    "aleix": "100 g de formatge cottage o 200 g de formatge fresc batut amb una peça de fruita i 25 g de fruits secs torrats",
+    "arnau": "Una peça de fruita + un iogurt + 15 g de fruits secs torrats. Post-entrenament: 1 scoop de proteïna + creatina amb aigua"
+   }
+  },
+  {
+   "id": "B2",
+   "meal": "berenar",
+   "title": "Torrades de Wasa amb crema de cacauet, fruita i canyella",
+   "src": "Dimarts",
+   "ing": [],
+   "arnau": [
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Fruits secs torrats",
+     15,
+     "g"
+    ],
+    [
+     "Proteïna en pols",
+     1,
+     "scoop"
+    ],
+    [
+     "Creatina",
+     null
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa Wasa (torrades)",
+     2,
+     "u"
+    ],
+    [
+     "Crema de cacauet",
+     null
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Canyella",
+     null
+    ]
+   ],
+   "varNote": "L'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament",
+   "pt": {
+    "aleix": "Dues torrades de pa Wasa untades amb crema de cacauet i una fruita a rodanxes per sobre amb canyella",
+    "arnau": "Una peça de fruita + un iogurt + 15 g de fruits secs torrats. Post-entrenament: 1 scoop de proteïna + creatina amb aigua"
+   }
+  },
+  {
+   "id": "B3",
+   "meal": "berenar",
+   "title": "Iogurt amb fruita i fruits secs torrats",
+   "src": "Dc · Ds",
+   "ing": [],
+   "arnau": [
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Fruits secs torrats",
+     15,
+     "g"
+    ],
+    [
+     "Proteïna en pols",
+     1,
+     "scoop"
+    ],
+    [
+     "Creatina",
+     null
+    ]
+   ],
+   "aleix": [
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Fruits secs torrats",
+     25,
+     "g"
+    ]
+   ],
+   "varNote": "Aleix: 25 g fruits secs · Arnau: 15 g + post-entrenament (proteïna + creatina)",
+   "pt": {
+    "aleix": "Un iogurt amb una peça de fruita i 25 g de fruits secs torrats",
+    "arnau": "Una peça de fruita + un iogurt + 15 g de fruits secs torrats. Post-entrenament: 1 scoop de proteïna + creatina amb aigua"
+   }
+  },
+  {
+   "id": "B4",
+   "meal": "berenar",
+   "title": "Torrades de Wasa amb pernil cuit i fruita",
+   "src": "Dj · Dg",
+   "ing": [],
+   "arnau": [
+    [
+     "Fruita",
+     1,
+     "peça"
+    ],
+    [
+     "Iogurt",
+     1,
+     "u"
+    ],
+    [
+     "Fruits secs torrats",
+     15,
+     "g"
+    ],
+    [
+     "Proteïna en pols",
+     1,
+     "scoop"
+    ],
+    [
+     "Creatina",
+     null
+    ]
+   ],
+   "aleix": [
+    [
+     "Pa Wasa (torrades)",
+     2,
+     "u"
+    ],
+    [
+     "Pernil cuit",
+     40,
+     "g"
+    ],
+    [
+     "Fruita",
+     1,
+     "peça"
+    ]
+   ],
+   "varNote": "L'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament",
+   "pt": {
+    "aleix": "Dues torrades de pa Wasa amb 40 g de pernil cuit + una peça de fruita",
+    "arnau": "Una peça de fruita + un iogurt + 15 g de fruits secs torrats. Post-entrenament: 1 scoop de proteïna + creatina amb aigua"
+   }
+  }
+ ]
+}

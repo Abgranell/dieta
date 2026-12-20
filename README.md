@@ -1,8 +1,19 @@
 # Dieta · menús i llista de la compra
 
-App d'una sola pàgina (`index.html`) per planificar dues setmanes d'àpats de l'Arnau i l'Aleix a partir dels seus plans d'alimentació, i generar la llista de la compra i el PDF del menú de cadascú.
+App web (`index.html`) per planificar dues setmanes d'àpats de l'Arnau i l'Aleix, generar la llista de la compra i descarregar el PDF del menú de cadascú.
 
-- Obre `index.html` en qualsevol navegador; no cal instal·lar res.
-- El botó de PDF genera i descarrega el fitxer directament (jsPDF incrustat).
-- Les tries es guarden al navegador (`localStorage`), per tant cada dispositiu té les seves.
-- Els plats i quantitats són a l'inici del `<script>` (`DISHES`, `SNACKS`).
+Publicada a https://abgranell.github.io/dieta/ (GitHub Pages, branca `main`).
+
+## Estructura
+- `index.html` — l'app (HTML, CSS i JS sense dependències de compilació).
+- `data/apats.json` — **base de dades d'àpats**: plats, ingredients, quantitats per persona i secció del súper de cada ingredient.
+- `lib/` — jsPDF i jspdf-autotable per generar el PDF.
+
+## Editar àpats
+A la pestanya **Plats** pots crear, editar i esborrar àpats.
+- Amb un token de GitHub (fine-grained, només aquest repo, *Contents: Read and write*) configurat a l'app, cada canvi es desa com un commit a `data/apats.json` i es veu a tots els dispositius.
+- Sense token, els canvis es guarden només al navegador.
+
+Quantitats: un número (igual per a tots) o `[aleix, arnauSenseEsport, arnauAmbEsport]`; `null` vol dir que no hi ha quantitat.
+
+La planificació (què es menja cada dia) es guarda al navegador de cada dispositiu.

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menús · Arnau & Aleix</title>
+<style>
+  :root{
+    --bg:#f6f2ea; --paper:#fffdf9; --ink:#24211d; --muted:#7a7268; --line:#e8e1d5; --line2:#f0ebe2;
+    --acc:#2f6b4f; --acc-2:#4f8f6d; --acc-soft:#e4efe7;
+    --arnau:#3a6ea5; --arnau-soft:#e3ecf6; --aleix:#c0653c; --aleix-soft:#f8e7de;
+    --m-esmorzar:#d99a2b; --m-dinar:#2f6b4f; --m-berenar:#c2567a; --m-sopar:#4b5aa8;
+    --warn:#9a5b00; --warn-soft:#fbeed6;
+    --shadow:0 1px 2px rgba(60,45,20,.06), 0 4px 14px rgba(60,45,20,.06);
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  a{color:var(--acc)}
+
+  /* ---------- capçalera ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .hwrap{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc-2));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:var(--shadow)}
+  .brand h1{font-size:18px;margin:0;letter-spacing:-.01em}
+  .brand p{margin:0;font-size:12.5px;color:var(--muted)}
+  .seg{display:flex;background:#ebe4d7;padding:4px;border-radius:12px;gap:2px}
+  .seg button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-size:14px;color:#5b544b;display:flex;gap:7px;align-items:center;white-space:nowrap}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+  .seg .badge{background:var(--warn-soft);color:var(--warn);border-radius:999px;font-size:11px;padding:0 7px;font-weight:600}
+
+  main{max-width:1280px;margin:0 auto;padding:24px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:22px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  h2{font-size:19px;margin:0;letter-spacing:-.01em}
+  h3{font-size:15px;margin:0}
+
+  /* ---------- botons i controls ---------- */
+  .btn{border:1px solid transparent;background:var(--acc);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center;transition:transform .08s, background .15s}
+  .btn:hover{background:#285c44} .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:#f3eee5}
+  .btn.arnau{background:var(--arnau)} .btn.arnau:hover{background:#2f5c8b}
+  .btn.aleix{background:var(--aleix)} .btn.aleix:hover{background:#a95632}
+  select,input[type=number],input[type=date],textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
+  select{appearance:none;-webkit-appearance:none;width:100%;padding-right:30px;cursor:pointer;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7268' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
+  select.empty{color:var(--muted);font-style:italic;background-color:#faf8f4}
+
+  .switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}
+  .switch input{display:none}
+  .switch .tr{width:38px;height:22px;border-radius:999px;background:#d8d1c4;position:relative;transition:background .2s}
+  .switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+  .switch input:checked + .tr{background:var(--arnau)}
+  .switch input:checked + .tr::after{transform:translateX(16px)}
+
+  /* ---------- planificador ---------- */
+  .toolbar{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+  .toolbar .field label{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .toolbar .help{flex:1;min-width:260px;font-size:13px;color:var(--muted)}
+  .weeknav{display:flex;gap:8px;margin:0 0 14px}
+  .week-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .week-head .t{display:flex;align-items:baseline;gap:10px}
+  .week-head .num{font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:8px;padding:3px 9px;letter-spacing:.04em}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+  .day{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .day .dh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(180deg,#fbf8f2,#f6f1e8);border-bottom:1px solid var(--line2)}
+  .day .dh b{font-size:15px}
+  .day .dh span{font-size:12.5px;color:var(--muted)}
+  .day.weekend .dh{background:linear-gradient(180deg,#f3f7f2,#e9f1ea)}
+  .meal{padding:10px 14px 12px;border-left:4px solid var(--mc);border-bottom:1px solid var(--line2)}
+  .meal:last-child{border-bottom:0}
+  .meal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .meal .name{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mc)}
+  .who{display:flex;gap:4px}
+  .pill{border:1px solid var(--line);background:#f4f1ec;color:#9a9288;border-radius:999px;font-size:11.5px;font-weight:600;padding:2px 9px;cursor:pointer;transition:all .15s;text-decoration:line-through}
+  .pill.on{text-decoration:none}
+  .pill.on.arnau{background:var(--arnau-soft);color:var(--arnau);border-color:#c5d6ea}
+  .pill.on.aleix{background:var(--aleix-soft);color:var(--aleix);border-color:#efcdbd}
+  .var{font-size:12px;color:var(--warn);margin-top:5px;display:flex;gap:5px}
+  .var::before{content:"↳"}
+  .meal.off-all .pick{opacity:.55}
+  .pick{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 32px 8px 11px;font-size:13.5px;line-height:1.35;min-height:38px;transition:border-color .15s, box-shadow .15s;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7268' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+  .pick:hover{border-color:#cfc6b8}
+  .pick:focus-within{border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
+  .pick.empty{color:var(--muted);font-style:italic;background-color:#faf8f4}
+  .pick select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+
+  /* ---------- llista ---------- */
+  .list-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .stat{background:#f6f2ea;border-radius:10px;padding:8px 14px;font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:18px;color:var(--ink)}
+  .progress{height:8px;background:#ece6db;border-radius:999px;overflow:hidden;margin-top:14px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc-2));transition:width .3s}
+  .notice{margin-top:14px;background:var(--warn-soft);color:#6e4300;border-radius:10px;padding:10px 14px;font-size:13.5px}
+  .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+  .cat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .cat .ch{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+  .cat .ch .ic{font-size:20px}
+  .cat .ch .cnt{margin-left:auto;font-size:12px;color:var(--muted)}
+  .item{display:flex;gap:10px;align-items:center;padding:8px 16px;cursor:pointer;border-bottom:1px solid var(--line2)}
+  .item:last-child{border-bottom:0}
+  .item:hover{background:#faf7f1}
+  .item input{display:none}
+  .box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #cfc6b8;display:grid;place-items:center;transition:all .15s}
+  .item input:checked + .box{background:var(--acc);border-color:var(--acc)}
+  .item input:checked + .box::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .item .nm{flex:1}
+  .item .qty{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .item.done .nm,.item.done .qty{color:#aaa29a;text-decoration:line-through}
+  .tbd{background:var(--warn-soft);color:var(--warn);font-size:11.5px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:600}
+
+  /* ---------- taules / plats ---------- */
+  table.t{border-collapse:collapse;width:100%}
+  table.t td,table.t th{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+  table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  table.t tr:hover td{background:#faf7f1}
+  table.t input[type=number]{width:96px}
+  table.t select{width:auto;min-width:90px}
+  .dishgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin:12px 0 24px}
+  .dish{border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:12px;padding:12px 14px;background:#fff}
+  .dish .src{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .dish > b{display:block;margin:2px 0 8px}
+  .dish .p{font-size:13px;margin:3px 0;display:flex;gap:8px}
+  .dish .p .tag{flex:none;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;height:fit-content}
+  .tag.arnau{background:var(--arnau-soft);color:var(--arnau)} .tag.aleix{background:var(--aleix-soft);color:var(--aleix)}
+  .sec-title{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+  .sec-title .dot{width:10px;height:10px;border-radius:50%;background:var(--mc)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- PDF del menú ---------- */
+  #printArea{display:none}
+  body.printing #printArea{display:block}
+  body.printing header, body.printing main{display:none}
+  .pm-page{page-break-after:always;font-family:"Segoe UI",system-ui,sans-serif}
+  .pm-page:last-child{page-break-after:auto}
+  .pm-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--pc);margin-bottom:8px;padding-bottom:6px}
+  .pm-top .nm{font-size:18px;font-weight:700;color:var(--pc)}
+  .pm-top .wk{font-size:12px;color:#555;text-align:right}
+  .pm{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:10.5px;line-height:1.35}
+  .pm td,.pm th{border-radius:5px;padding:5px 6px;vertical-align:top;text-align:left}
+  .pm thead th{background:var(--pc);color:#fff;text-align:center;font-size:11px}
+  .pm thead th span{font-weight:400;opacity:.85}
+  .pm th.rh{width:70px;color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;vertical-align:middle;text-align:center;background:var(--mc)}
+  .pm td{background:#f7f5f0}
+  .pm .qq{color:#666;font-size:9.5px;margin-top:3px}
+  .pm .off{background:#eeeeee;color:#8a8a8a;font-style:italic;text-align:center;vertical-align:middle}
+  .pm .post{color:#666;font-size:9.5px;margin-top:4px;border-top:1px dashed #ccc;padding-top:3px}
+  .pm-foot{font-size:9.5px;color:#777;margin-top:5px}
+  @page{size:A4 landscape;margin:8mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    body:not(.printing) header,body:not(.printing) .noprint{display:none!important}
+    body:not(.printing) main{padding:0}
+    body:not(.printing) .card,body:not(.printing) .cat{box-shadow:none}
+  }
+  @media (max-width:700px){ main{padding:14px} .hwrap{padding:12px 14px} .seg{overflow-x:auto;max-width:100%} }
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand"><div class="logo">🥗</div><div><h1>Menús de l'Arnau i l'Aleix</h1><p id="subtitle"></p></div></div>
+  <nav class="seg" id="tabs">
+    <button data-tab="plan" class="on">🗓️ Planificar</button>
+    <button data-tab="list">🛒 Llista de la compra</button>
+    <button data-tab="qty">⚖️ Quantitats <span class="badge" id="qbadge"></span></button>
+    <button data-tab="dishes">📖 Plats</button>
+  </nav>
+</div></header>
+<main id="app"></main>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   DADES — extretes literalment de MenuArnau1/2 i MenuAleix1/2 (PDF).
+   Quantitats: q(aleix, arnauSenseEsport, arnauAmbEsport)
+   - Menú 1: Arnau1 = amb esport; sense esport = quantitats d'Aleix1
+     (igual que al menú 2, on Arnau2 té les quantitats d'Aleix2).
+   - Menú 2: Arnau2 = sense esport; amb esport = mateix factor que el menú 1.
+   - null = el PDF no diu quantitat → pestanya "Quantitats".
+   ===================================================================== */
+const q = (aleix, no, si) => [aleix, no, si];
+const DAYS = ['Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte','Diumenge'];
+const DAB = ['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+const MEALS = ['esmorzar','dinar','berenar','sopar'];
+const MEAL_LBL = {esmorzar:'Esmorzar', dinar:'Dinar', berenar:'Berenar', sopar:'Sopar'};
+const PEOPLE = ['arnau','aleix'];
+const NAMES = {arnau:'Arnau', aleix:'Aleix'};
+const FULLNAMES = {arnau:'Arnau Boix', aleix:'Aleix Castanyer'};
+
+const DISHES = [
+  // ---------- MENÚ 1 · DINARS ----------
+  {id:'D1-1', meal:'dinar', menu:1, day:0, title:'Llenties saltejades amb ceba i xampinyons + pollastre a la planxa',
+   ing:[['Llenties',q(80,80,100),'g'],['Pit de pollastre',120,'g'],['Ceba',null],['Xampinyons',null]]},
+  {id:'D1-2', meal:'dinar', menu:1, day:1, title:'Arròs integral amb daus de tomàquet i peix en conserva de vidre',
+   ing:[['Arròs integral',q(80,80,100),'g'],['Peix en conserva de vidre',120,'g'],['Tomàquet',null]]},
+  {id:'D1-3', meal:'dinar', menu:1, day:2, title:'Cigrons saltejats amb espinacs i dos ous durs',
+   ing:[['Cigrons',q(80,80,100),'g'],['Ous',2,'u'],['Espinacs',null]]},
+  {id:'D1-4', meal:'dinar', menu:1, day:3, title:'Mongeta verda amb patata + salmó a la planxa',
+   ing:[['Patata',q(300,300,400),'g'],['Salmó',120,'g'],['Mongeta verda',null]]},
+  {id:'D1-5', meal:'dinar', menu:1, day:4, title:'Macarrons amb carn picada + got de gaspatxo',
+   ing:[['Macarrons',q(80,80,100),'g'],['Carn picada',120,'g','*'],['Gaspatxo',1,'got']]},
+  {id:'D1-6', meal:'dinar', menu:1, day:5, title:'Quart de pollastre al forn amb tomàquet, ceba, pastanaga i moniato',
+   ing:[['Quart de pollastre',1,'u'],['Moniato',q(300,300,400),'g'],['Tomàquet',null],['Ceba',null],['Pastanaga',null]]},
+  {id:'D1-7', meal:'dinar', menu:1, day:6, title:'Amanida verda + mongeta blanca + calamars saltejats amb all i julivert',
+   ing:[['Mongeta blanca',q(80,80,100),'g'],['Calamars',120,'g'],['Amanida verda (enciam)',null],['All',null],['Julivert',null]]},
+
+  // ---------- MENÚ 1 · SOPARS ----------
+  {id:'S1-1', meal:'sopar', menu:1, day:0, title:'Puré de carbassó amb patata + dos ous remenats amb una rodanxa de formatge',
+   ing:[['Ous',2,'u'],['Formatge (llesques)',1,'u'],['Carbassó',null],['Patata (puré)',null]],
+   arnau:[['Picatostes',1,'grapat']], varNote:'Arnau: + un grapat de picatostes',
+   pt:{arnau:'Puré de carbassó amb patata i un grapat de picatostes + dos ous remenats amb una rodanxa de formatge'}},
+  {id:'S1-2', meal:'sopar', menu:1, day:1, title:'Wraps amb guacamole, canonges, tires de pastanaga i heura a la planxa',
+   ing:[['Wraps',q(2,2,3),'u'],['Heura',120,'g','*'],['Guacamole',null],['Canonges',null],['Pastanaga',null]]},
+  {id:'S1-3', meal:'sopar', menu:1, day:2, title:'Quinoa amb bròquil + llom a la planxa',
+   ing:[['Quinoa',q(80,80,100),'g'],['Llom',120,'g'],['Bròquil',null]]},
+  {id:'S1-4', meal:'sopar', menu:1, day:3, title:'Truita de patates de dos ous + amanida verda',
+   ing:[['Ous',2,'u'],['Patata (truita)',null],['Amanida verda (enciam)',null]]},
+  {id:'S1-5', meal:'sopar', menu:1, day:4, title:'Noodles d\'arròs saltejats amb verdures + feta (Aleix) / gambetes (Arnau)',
+   ing:[['Noodles d\'arròs',q(80,80,100),'g'],['Verdures per saltejar',null]],
+   aleix:[['Feta',120,'g']], arnau:[['Gambetes',120,'g']], varNote:'Aleix: 120 g feta · Arnau: 120 g gambetes',
+   pt:{aleix:'Noodles d\'arròs saltejats amb verdures + feta', arnau:'Noodles d\'arròs saltejats amb verdures + gambetes'}},
+  {id:'S1-6', meal:'sopar', menu:1, day:5, title:'Ñoquis saltejats amb xampinyons + hamburguesa a la planxa',
+   ing:[['Ñoquis',q(160,160,200),'g'],['Hamburguesa',120,'g'],['Xampinyons',null]]},
+  {id:'S1-7', meal:'sopar', menu:1, day:6, title:'Pa integral amb escalivada i truita francesa de dos ous',
+   ing:[['Pa integral',q(120,120,150),'g'],['Ous',2,'u'],['Escalivada',null]]},
+
+  // ---------- MENÚ 2 · DINARS ----------
+  {id:'D2-1', meal:'dinar', menu:2, day:0, title:'Llenties guisades amb verdures i una mica d\'arròs',
+   ing:[['Llenties',q(80,80,100),'g'],['Arròs integral',q(40,40,50),'g'],['Verdures per guisar',null]]},
+  {id:'D2-2', meal:'dinar', menu:2, day:1, title:'Arròs integral saltejat amb bolets + pollastre a la planxa',
+   ing:[['Arròs integral',q(80,80,100),'g'],['Pit de pollastre',120,'g'],['Bolets',null]]},
+  {id:'D2-3', meal:'dinar', menu:2, day:2, title:'Mongeta blanca amb pisto i dos ous durs',
+   ing:[['Mongeta blanca',q(80,80,100),'g'],['Ous',2,'u'],['Pisto',null]]},
+  {id:'D2-4', meal:'dinar', menu:2, day:3, title:'Pèsols saltejats amb ceba i pebrot + gambetes o sípia',
+   ing:[['Pèsols',q(300,300,400),'g','†'],['Gambetes o sípia',120,'g'],['Ceba',null],['Pebrot',null]]},
+  {id:'D2-5', meal:'dinar', menu:2, day:4, title:'Cuscús amb carbassó, pastanaga i ceba + salmó a la planxa amb romaní',
+   ing:[['Cuscús',q(80,80,100),'g'],['Salmó',120,'g'],['Carbassó',null],['Pastanaga',null],['Ceba',null]]},
+  {id:'D2-6', meal:'dinar', menu:2, day:5, title:'Pasta tricolor amb amanida + peix en conserva de vidre',
+   ing:[['Pasta tricolor',q(80,80,100),'g'],['Peix en conserva de vidre',120,'g']],
+   aleix:[['Brots d\'amanida',null],['Pastanaga',null],['Tomàquet',null],['Cogombrets en vinagre',null]],
+   arnau:[['Amanida verda (enciam)',null],['Olives (rodanxes)',1,'grapat']],
+   varNote:'Aleix: amanida de brots, pastanaga, tomàquet i cogombrets · Arnau: amanida + un grapat d\'olives',
+   pt:{aleix:'Pasta tricolor amb amanida (brots, pastanaga, tomàquet, cogombrets en vinagre) + peix en conserva de vidre', arnau:'Pasta tricolor amb amanida i un grapat de rodanxes d\'olives + peix en conserva de vidre'}},
+  {id:'D2-7', meal:'dinar', menu:2, day:6, title:'Hamburguesa a la planxa + patata al caliu + espàrrecs verds',
+   ing:[['Hamburguesa',120,'g'],['Patata',q(300,300,400),'g'],['Espàrrecs verds',null]]},
+
+  // ---------- MENÚ 2 · SOPARS ----------
+  {id:'S2-1', meal:'sopar', menu:2, day:0, title:'Puré de carbassa i pastanaga amb sèsam i picatostes + truita francesa de dos ous amb julivert',
+   ing:[['Ous',2,'u'],['Picatostes',1,'grapat'],['Carbassa',null],['Pastanaga',null],['Sèsam',null],['Julivert',null]]},
+  {id:'S2-2', meal:'sopar', menu:2, day:1, title:'Wraps de pebrots saltejats + carn picada',
+   ing:[['Wraps',q(2,2,3),'u'],['Carn picada',120,'g'],['Pebrot (verd i vermell)',null]]},
+  {id:'S2-3', meal:'sopar', menu:2, day:2, title:'Amanida de tomàquet i mig alvocat + quinoa + tonyina a la planxa',
+   ing:[['Quinoa',q(80,80,100),'g'],['Tonyina fresca',120,'g'],['Alvocat',0.5,'u'],['Tomàquet',null]],
+   arnau:[['Olives (rodanxes)',1,'grapat']], varNote:'Arnau: + un grapat d\'olives',
+   pt:{arnau:'Amanida de tomàquet, mig alvocat i un grapat d\'olives + quinoa + tonyina a la planxa'}},
+  {id:'S2-4', meal:'sopar', menu:2, day:3, title:'Carxofes baby i patata saltejades amb daus de pernil salat',
+   ing:[['Patata',q(300,300,400),'g'],['Pernil salat (daus)',80,'g'],['Carxofes baby',null]]},
+  {id:'S2-5', meal:'sopar', menu:2, day:4, title:'Sopa de fideus + aletes de pollastre a la planxa o al forn',
+   ing:[['Fideus',q(60,60,75),'g','†'],['Aletes de pollastre',150,'g'],['Brou',null]]},
+  {id:'S2-6', meal:'sopar', menu:2, day:5, title:'Escalivada + truita de patates de dos ous',
+   ing:[['Ous',2,'u'],['Escalivada',null],['Patata (truita)',null]]},
+  {id:'S2-7', meal:'sopar', menu:2, day:6, title:'Entrepà de pa integral amb llom a la planxa',
+   ing:[['Pa integral',q(120,120,150),'g'],['Llom',120,'g']]},
+];
+
+/* ---------- Esmorzars (mig matí) i berenars dels PDF ----------
+   Cada opció surt d'un dia concret del PDF. Els dos mengen la mateixa opció;
+   les quantitats/variacions de cadascú són les del seu PDF. */
+const IOG_TXT = 'Iogurt amb 40 g de flocs de civada + 10 g de llavors + una peça de fruita + 1/2 scoop de proteïna';
+const IOG_ING = [['Iogurt',1,'u'],['Flocs de civada',40,'g'],['Llavors',10,'g'],['Fruita',1,'peça'],['Proteïna en pols',0.5,'scoop']];
+const ARNAU_BERENAR_TXT = 'Una peça de fruita + un iogurt + 15 g de fruits secs torrats. Post-entrenament: 1 scoop de proteïna + creatina amb aigua';
+const ARNAU_BERENAR_ING = [['Fruita',1,'peça'],['Iogurt',1,'u'],['Fruits secs torrats',15,'g'],['Proteïna en pols',1,'scoop'],['Creatina',null]];
+const SNACKS = [
+  {id:'E1', meal:'esmorzar', src:'Dl · Dc · Dv', title:'Iogurt amb civada, llavors, fruita i proteïna',
+   ing:IOG_ING, pt:{arnau:IOG_TXT, aleix:IOG_TXT}},
+  {id:'E2', meal:'esmorzar', src:'Dimarts', title:'Pa integral amb oli + formatge (Aleix) / pernil salat (Arnau) + fruita',
+   aleix:[['Pa integral',60,'g'],['Formatge',40,'g'],['Fruita',1,'peça']],
+   arnau:[['Pa integral',90,'g'],['Pernil salat (llesques)',40,'g'],['Fruita',1,'peça']],
+   varNote:'Aleix: 60 g pa + 40 g formatge · Arnau: 90 g pa + 40 g pernil salat',
+   pt:{aleix:'60 g de pa integral amb un rajolí d\'oli d\'oliva + 40 g de formatge + una peça de fruita',
+       arnau:'90 g de pa integral amb un rajolí d\'oli d\'oliva + 40 g de pernil salat + una peça de fruita'}},
+  {id:'E3', meal:'esmorzar', src:'Dijous', title:'Pa Wasa amb mig alvocat + formatge fresc (Aleix) / gall dindi (Arnau) + fruita',
+   aleix:[['Pa Wasa',40,'g'],['Alvocat',0.5,'u'],['Formatge fresc',120,'g'],['Fruita',1,'peça']],
+   arnau:[['Pa Wasa',60,'g'],['Alvocat',0.5,'u'],['Gall dindi',40,'g'],['Fruita',1,'peça']],
+   varNote:'Aleix: 40 g Wasa + 120 g formatge fresc · Arnau: 60 g Wasa + 40 g gall dindi',
+   pt:{aleix:'40 g de pa Wasa amb mig alvocat + 120 g de formatge fresc + una peça de fruita',
+       arnau:'60 g de pa Wasa amb mig alvocat + 40 g de gall dindi + una peça de fruita'}},
+  {id:'E4', meal:'esmorzar', src:'Dissabte', title:'Pa integral amb oli + formatge (Aleix) / llom embotit (Arnau) + fruita',
+   aleix:[['Pa integral',60,'g'],['Formatge',40,'g'],['Fruita',1,'peça']],
+   arnau:[['Pa integral',90,'g'],['Llom embotit',40,'g'],['Fruita',1,'peça']],
+   varNote:'Aleix: 60 g pa + 40 g formatge · Arnau: 90 g pa + 40 g llom embotit',
+   pt:{aleix:'60 g de pa integral amb un rajolí d\'oli d\'oliva + 40 g de formatge + una peça de fruita',
+       arnau:'90 g de pa integral amb un rajolí d\'oli d\'oliva + 40 g de llom embotit + una peça de fruita'}},
+  {id:'E5', meal:'esmorzar', src:'Diumenge', title:'Pa integral amb oli + truita francesa de dos ous + fruita',
+   aleix:[['Pa integral',60,'g'],['Ous',2,'u'],['Fruita',1,'peça']],
+   arnau:[['Pa integral',90,'g'],['Ous',2,'u'],['Fruita',1,'peça']],
+   varNote:'Aleix: 60 g pa · Arnau: 90 g pa',
+   pt:{aleix:'60 g de pa integral amb un rajolí d\'oli d\'oliva + truita francesa de dos ous + una peça de fruita',
+       arnau:'90 g de pa integral amb un rajolí d\'oli d\'oliva + truita francesa de dos ous + una peça de fruita'}},
+
+  {id:'B1', meal:'berenar', src:'Dl · Dv', title:'Formatge cottage o fresc batut amb fruita i fruits secs',
+   aleix:[['Formatge cottage (o 200 g fresc batut)',100,'g'],['Fruita',1,'peça'],['Fruits secs torrats',25,'g']], arnau:ARNAU_BERENAR_ING,
+   varNote:'L\'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament',
+   pt:{aleix:'100 g de formatge cottage o 200 g de formatge fresc batut amb una peça de fruita i 25 g de fruits secs torrats', arnau:ARNAU_BERENAR_TXT}},
+  {id:'B2', meal:'berenar', src:'Dimarts', title:'Torrades de Wasa amb crema de cacauet, fruita i canyella',
+   aleix:[['Pa Wasa (torrades)',2,'u'],['Crema de cacauet',null],['Fruita',1,'peça'],['Canyella',null]], arnau:ARNAU_BERENAR_ING,
+   varNote:'L\'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament',
+   pt:{aleix:'Dues torrades de pa Wasa untades amb crema de cacauet i una fruita a rodanxes per sobre amb canyella', arnau:ARNAU_BERENAR_TXT}},
+  {id:'B3', meal:'berenar', src:'Dc · Ds', title:'Iogurt amb fruita i fruits secs torrats',
+   aleix:[['Iogurt',1,'u'],['Fruita',1,'peça'],['Fruits secs torrats',25,'g']], arnau:ARNAU_BERENAR_ING,
+   varNote:'Aleix: 25 g fruits secs · Arnau: 15 g + post-entrenament (proteïna + creatina)',
+   pt:{aleix:'Un iogurt amb una peça de fruita i 25 g de fruits secs torrats', arnau:ARNAU_BERENAR_TXT}},
+  {id:'B4', meal:'berenar', src:'Dj · Dg', title:'Torrades de Wasa amb pernil cuit i fruita',
+   aleix:[['Pa Wasa (torrades)',2,'u'],['Pernil cuit',40,'g'],['Fruita',1,'peça']], arnau:ARNAU_BERENAR_ING,
+   varNote:'L\'Arnau té un únic berenar al seu PDF: fruita + iogurt + 15 g fruits secs + post-entrenament',
+   pt:{aleix:'Dues torrades de pa Wasa amb 40 g de pernil cuit + una peça de fruita', arnau:ARNAU_BERENAR_TXT}},
+];
+const SNACK_DEFAULT = {esmorzar:['E1','E2','E1','E3','E1','E4','E5'], berenar:['B1','B2','B3','B4','B1','B3','B4']};
+
+/* Coses fixes de cada dia (no es trien): cafès i postres del dinar */
+const CAFE = {arnau:'Cafè amb llet semidesnatada amb sacarina (anar reduint)', aleix:'Cafè amb llet vegetal sense sucre'};
+const POSTRE = {arnau:'Una fruita + cafè amb llet', aleix:'Una presa de xocolata'};
+const DAILY = { // cafès del dia
+  arnau:[['Llet semidesnatada (per cafè)',null],['Llet semidesnatada (per cafè)',null],['Llet semidesnatada (per cafè)',null]],
+  aleix:[['Llet vegetal (per cafè)',null]],
+};
+const POSTRE_ING = {arnau:[['Fruita',1,'peça']], aleix:[['Xocolata',1,'presa']]};
+const AOVE = ['Oli d\'oliva verge extra',20,'g']; // a cada dinar i sopar, per persona
+
+const CATS = [
+  ['Carn i peix', ['Pit de pollastre','Quart de pollastre','Aletes de pollastre','Carn picada','Hamburguesa','Llom','Salmó','Calamars','Gambetes','Gambetes o sípia','Tonyina fresca','Heura']],
+  ['Embotit, ous i làctics', ['Ous','Iogurt','Formatge','Formatge fresc','Formatge (llesques)','Formatge cottage (o 200 g fresc batut)','Feta','Pernil cuit','Pernil salat (llesques)','Pernil salat (daus)','Gall dindi','Llom embotit','Llet semidesnatada (per cafè)','Llet vegetal (per cafè)']],
+  ['Fruita i verdura', ['Fruita','Patata','Patata (puré)','Patata (truita)','Moniato','Ceba','Xampinyons','Bolets','Tomàquet','Espinacs','Mongeta verda','Pastanaga','Carbassó','Carbassa','Bròquil','Pebrot','Pebrot (verd i vermell)','Alvocat','Amanida verda (enciam)','Brots d\'amanida','Espàrrecs verds','Carxofes baby','All','Julivert','Pèsols','Verdures per saltejar','Verdures per guisar','Canonges']],
+  ['Pasta, arròs, llegums i pa', ['Llenties','Cigrons','Mongeta blanca','Arròs integral','Macarrons','Pasta tricolor','Fideus','Cuscús','Quinoa','Noodles d\'arròs','Ñoquis','Pa integral','Pa Wasa','Pa Wasa (torrades)','Wraps','Picatostes','Flocs de civada']],
+  ['Rebost i preparats', ['Peix en conserva de vidre','Gaspatxo','Guacamole','Escalivada','Pisto','Brou','Olives (rodanxes)','Cogombrets en vinagre','Oli d\'oliva verge extra','Fruits secs torrats','Llavors','Sèsam','Crema de cacauet','Canyella','Xocolata','Proteïna en pols','Creatina']],
+];
+const CAT_ICON = {'Carn i peix':'🥩','Embotit, ous i làctics':'🧀','Fruita i verdura':'🥦','Pasta, arròs, llegums i pa':'🍞','Rebost i preparats':'🫙','Altres':'🛍️'};
+const rac = n => n + (n === 1 ? ' ració' : ' racions');
+const catOf = n => (CATS.find(c => c[1].includes(n)) || ['Altres'])[0];
+const ALL = [...DISHES, ...SNACKS];
+const byId = id => ALL.find(d => d.id === id);
+
+/* ============================== ESTAT ============================== */
+const KEY = 'dieta-app-v2';
+function nextMonday(){
+  const d = new Date(); d.setHours(12,0,0,0);
+  const add = (8 - d.getDay()) % 7 || 7; d.setDate(d.getDate() + add);
+  return d.toISOString().slice(0,10);
+}
+function defaultWeeks(){
+  return [1,2].map(w => ({
+    sport: w === 1,
+    days: DAYS.map((_, i) => ({
+      esmorzar: {dish:SNACK_DEFAULT.esmorzar[i], arnau:true, aleix:true},
+      dinar:    {dish:`D${w}-${i+1}`, arnau:true, aleix:true},
+      berenar:  {dish:SNACK_DEFAULT.berenar[i], arnau:true, aleix:true},
+      sopar:    {dish:`S${w}-${i+1}`, arnau:true, aleix:true},
+    })),
+  }));
+}
+function load(){
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s) return s;
+    const old = JSON.parse(localStorage.getItem('dieta-app-v1')); // migra la versió anterior
+    if (old){
+      const weeks = defaultWeeks();
+      old.weeks.forEach((w, wi) => { weeks[wi].sport = w.sport; w.days.forEach((d, di) => { weeks[wi].days[di].dinar = d.dinar; weeks[wi].days[di].sopar = d.sopar; }); });
+      return {start:old.start, weeks, perServing:old.perServing || {}, checked:{}, extras:old.extras || ''};
+    }
+  } catch(e){}
+  return {start:nextMonday(), weeks:defaultWeeks(), perServing:{}, checked:{}, extras:''};
+}
+let S = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} updateChrome(); }
+let TAB = 'plan', WEEK = 0;
+
+/* ============================== CÀLCUL ============================== */
+function qtyFor(v, person, sport){
+  if (Array.isArray(v)) return person === 'aleix' ? v[0] : (sport ? v[2] : v[1]);
+  return v;
+}
+function ingredientsFor(item, person, sport){
+  const main = item.meal === 'dinar' || item.meal === 'sopar';
+  return [...(item.ing || []), ...(item[person] || []), ...(main ? [AOVE] : [])].map(([n, v, u]) => ({n, q: qtyFor(v, person, sport), u}));
+}
+function compute(){
+  const agg = {};
+  const add = (n, qv, u, src) => {
+    const k = n + '|' + (qv == null ? '?' : u);
+    const a = agg[k] || (agg[k] = {n, u: qv == null ? null : u, q:0, count:0, src:new Set()});
+    if (qv == null) a.count++; else a.q += qv;
+    a.src.add(src);
+  };
+  S.weeks.forEach(w => w.days.forEach(d => {
+    PEOPLE.forEach(p => {
+      DAILY[p].forEach(([n, v, u]) => add(n, v, u, 'Cafès del dia'));
+      MEALS.forEach(m => {
+        const sel = d[m]; const it = byId(sel.dish);
+        if (!it || !sel[p]) return;
+        ingredientsFor(it, p, p === 'arnau' && w.sport).forEach(i => add(i.n, i.q, i.u, it.title));
+        if (m === 'dinar') POSTRE_ING[p].forEach(([n, v, u]) => add(n, v, u, 'Postres'));
+      });
+    });
+  }));
+  const out = {};
+  Object.values(agg).forEach(a => {
+    let item = {...a, src:[...a.src]};
+    if (a.u == null){
+      const ps = S.perServing[a.n];
+      if (ps && ps.q > 0) item = {...item, q: ps.q * a.count, u: ps.u, count:0};
+    }
+    const k = item.n + '|' + (item.u || '?');
+    if (out[k]){ out[k].q += item.q; out[k].count += item.count; out[k].src = [...new Set([...out[k].src, ...item.src])]; }
+    else out[k] = item;
+  });
+  return Object.values(out).sort((a,b) => a.n.localeCompare(b.n, 'ca'));
+}
+function fmt(q, u){
+  const dec = x => (Math.round(x*10)/10).toString().replace('.', ',');
+  if (u === 'g') return q >= 1000 ? dec(q/1000) + ' kg' : Math.round(q) + ' g';
+  if (u === 'ml') return q >= 1000 ? dec(q/1000) + ' l' : Math.round(q) + ' ml';
+  const n = Number.isInteger(q) ? q : dec(q);
+  const one = q === 1;
+  const pl = {u:'u', 'peça':one?'peça':'peces', scoop:one?'scoop':'scoops', presa:one?'presa':'preses', got:one?'got':'gots', grapat:one?'grapat':'grapats'};
+  return n + ' ' + (pl[u] || u || '');
+}
+function pendingNames(){
+  const s = new Set();
+  [...ALL.flatMap(d => [...(d.ing||[]), ...(d.arnau||[]), ...(d.aleix||[])]), ...DAILY.arnau, ...DAILY.aleix].forEach(i => { if (i[1] == null) s.add(i[0]); });
+  return [...s].sort((a,b) => a.localeCompare(b,'ca'));
+}
+
+/* ============================== UTILITATS UI ============================== */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dateOf(wi, di){ const d = new Date(S.start + 'T12:00:00'); d.setDate(d.getDate() + wi*7 + di); return d; }
+const dateLabel = (wi, di) => dateOf(wi, di).toLocaleDateString('ca-ES', {day:'numeric', month:'short'});
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1600); }
+function updateChrome(){
+  document.getElementById('subtitle').textContent = `${dateLabel(0,0)} – ${dateLabel(1,6)} · ${S.weeks.map((w,i) => `setmana ${i+1} ${w.sport ? 'amb' : 'sense'} esport`).join(' · ')}`;
+  const n = pendingNames().filter(n => !(S.perServing[n] && S.perServing[n].q > 0)).length;
+  const b = document.getElementById('qbadge'); b.textContent = n || ''; b.style.display = n ? '' : 'none';
+}
+function options(meal, selected){
+  let h = `<option value="">— Res (fora de casa / no cal comprar)</option>`;
+  if (meal === 'dinar' || meal === 'sopar'){
+    [1,2].forEach(m => {
+      h += `<optgroup label="${MEAL_LBL[meal]}s · menú ${m}">`;
+      DISHES.filter(d => d.meal === meal && d.menu === m).forEach(d =>
+        h += `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${DAB[d.day]} · ${esc(d.title)}</option>`);
+      h += `</optgroup>`;
+    });
+  } else {
+    SNACKS.filter(s => s.meal === meal).forEach(s =>
+      h += `<option value="${s.id}" ${s.id === selected ? 'selected' : ''}>${esc(s.title)}</option>`);
+  }
+  return h;
+}
+
+/* ============================== PLANIFICAR ============================== */
+function renderPlan(){
+  const w = S.weeks[WEEK], wi = WEEK;
+  let h = `<div class="card"><div class="toolbar">
+      <div class="field"><label>Primer dilluns</label><input type="date" id="start" value="${S.start}"></div>
+      <div class="help">Tria cada àpat entre els plats dels PDF. Els dos mengeu el mateix plat; les quantitats i variacions de cadascú es calculen soles. Toca <b>Arnau</b> o <b>Aleix</b> per treure algú d'un àpat.</div>
+      <div class="row noprint" style="gap:8px">
+        <button class="btn arnau" data-pdf="arnau">📄 PDF menú Arnau</button>
+        <button class="btn aleix" data-pdf="aleix">📄 PDF menú Aleix</button>
+        <button class="btn ghost" id="reset" title="Torna a posar els plats dels PDF a cada dia">↺ Restablir</button>
+      </div></div></div>
+
+    <div class="card">
+      <div class="week-head">
+        <div class="seg">${S.weeks.map((x, i) => `<button data-week="${i}" class="${i === wi ? 'on' : ''}">Setmana ${i+1}</button>`).join('')}</div>
+        <div class="t muted small">${dateLabel(wi,0)} – ${dateLabel(wi,6)}</div>
+        <label class="switch"><input type="checkbox" id="sport" ${w.sport ? 'checked' : ''}><span class="tr"></span>🏃 L'Arnau fa esport aquesta setmana</label>
+      </div>
+      <div class="days">`;
+  w.days.forEach((d, di) => {
+    h += `<div class="day ${di >= 5 ? 'weekend' : ''}"><div class="dh"><b>${DAYS[di]}</b><span>${dateLabel(wi,di)}</span></div>`;
+    MEALS.forEach(m => {
+      const sel = d[m]; const it = byId(sel.dish);
+      const offAll = !sel.arnau && !sel.aleix;
+      h += `<div class="meal ${offAll ? 'off-all' : ''}" style="--mc:var(--m-${m})">
+        <div class="top"><span class="name">${MEAL_LBL[m]}</span>
+          <span class="who">${PEOPLE.map(p => `<button class="pill ${p} ${sel[p] ? 'on' : ''}" data-d="${di}" data-m="${m}" data-p="${p}" title="${sel[p] ? 'Treure' : 'Afegir'} ${NAMES[p]}">${NAMES[p]}</button>`).join('')}</span></div>
+        <div class="pick ${it ? '' : 'empty'}"><span>${it ? esc(it.title) : 'Res (fora de casa / no cal comprar)'}</span>
+          <select data-d="${di}" data-m="${m}" aria-label="${MEAL_LBL[m]} ${DAYS[di]}">${options(m, sel.dish)}</select></div>
+        ${it && it.varNote ? `<div class="var">${esc(it.varNote)}</div>` : ''}</div>`;
+    });
+    h += `</div>`;
+  });
+  h += `</div></div>`;
+  app.innerHTML = h;
+  app.querySelector('#start').onchange = e => { if (e.target.value){ S.start = e.target.value; save(); render(); } };
+  app.querySelector('#reset').onclick = () => { S.weeks = defaultWeeks(); save(); render(); toast('Menú restablert als PDF'); };
+  app.querySelector('#sport').onchange = e => { w.sport = e.target.checked; save(); toast(e.target.checked ? 'Setmana amb esport: quantitats grans' : 'Setmana sense esport: quantitats petites'); };
+  app.querySelectorAll('[data-week]').forEach(b => b.onclick = () => { WEEK = +b.dataset.week; render(); });
+  app.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => printMenu(b.dataset.pdf));
+  app.querySelectorAll('.pill').forEach(b => b.onclick = () => { const s = w.days[b.dataset.d][b.dataset.m]; s[b.dataset.p] = !s[b.dataset.p]; save(); render(); });
+  app.querySelectorAll('select[data-m]').forEach(el => el.onchange = () => { w.days[el.dataset.d][el.dataset.m].dish = el.value; save(); render(); });
+}
+
+/* ============================== LLISTA ============================== */
+const CAT_ORDER = () => [...CATS.map(c => c[0]), 'Altres'];
+function listText(items){
+  const byCat = {}; items.forEach(i => (byCat[catOf(i.n)] ||= []).push(i));
+  let t = `🛒 Llista de la compra (${dateLabel(0,0)} – ${dateLabel(1,6)})\n`;
+  CAT_ORDER().forEach(c => {
+    if (!byCat[c]) return;
+    t += `\n${CAT_ICON[c]} ${c.toUpperCase()}\n`;
+    byCat[c].forEach(i => t += `- ${i.n}${i.q ? ': ' + fmt(i.q, i.u) : ''}${i.count ? (i.q ? ' + ' : ': ') + `quantitat a decidir (${rac(i.count)})` : ''}\n`);
+  });
+  if (S.extras.trim()) t += `\n🛍️ ALTRES\n` + S.extras.trim().split('\n').map(l => '- ' + l).join('\n') + '\n';
+  return t;
+}
+function renderList(){
+  const items = compute();
+  const byCat = {}; items.forEach(i => (byCat[catOf(i.n)] ||= []).push(i));
+  const key = i => i.n + '|' + (i.u || '?');
+  const done = items.filter(i => S.checked[key(i)]).length;
+  const pending = items.filter(i => i.count).length;
+  let h = `<div class="card"><div class="list-head">
+      <div><h2>Llista per a les dues setmanes</h2><div class="muted small">${dateLabel(0,0)} – ${dateLabel(1,6)}</div></div>
+      <div class="row noprint" style="gap:8px"><button class="btn" id="copy">📋 Copiar</button><button class="btn ghost" id="print">🖨️ Imprimir</button><button class="btn ghost" id="uncheck">Desmarcar tot</button></div></div>
+      <div class="stats"><div class="stat"><b>${items.length}</b>productes</div><div class="stat"><b>${done}</b>ja al carro</div>
+        ${S.weeks.map((w,i) => `<div class="stat"><b>${w.sport ? '🏃' : '🛋️'}</b>setmana ${i+1} ${w.sport ? 'amb' : 'sense'} esport</div>`).join('')}</div>
+      <div class="progress noprint"><i style="width:${items.length ? done/items.length*100 : 0}%"></i></div>
+      ${pending ? `<div class="notice noprint">⚠️ <b>${pending} productes</b> no tenen quantitat al PDF. Pots fixar-la per ració a <a href="#" id="goqty">Quantitats</a>.</div>` : ''}
+    </div><div class="cats">`;
+  CAT_ORDER().forEach(c => {
+    if (!byCat[c]) return;
+    h += `<div class="cat"><div class="ch"><span class="ic">${CAT_ICON[c]}</span><h3>${c}</h3><span class="cnt">${byCat[c].length}</span></div>`;
+    byCat[c].forEach(i => {
+      const k = key(i);
+      h += `<label class="item ${S.checked[k] ? 'done' : ''}" title="${esc(i.src.join(' · '))}"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k] ? 'checked' : ''}><span class="box"></span>
+        <span class="nm">${esc(i.n)}</span>${i.q ? `<span class="qty">${fmt(i.q, i.u)}</span>` : ''}${i.count ? `<span class="tbd">${i.q ? '+ ' : ''}${rac(i.count)}</span>` : ''}</label>`;
+    });
+    h += `</div>`;
+  });
+  h += `<div class="cat noprint"><div class="ch"><span class="ic">🛍️</span><h3>Altres coses</h3></div>
+    <div style="padding:12px 16px"><textarea id="extras" rows="5" style="width:100%" placeholder="Una línia per producte (paper de cuina, cafè, detergent...)">${esc(S.extras)}</textarea></div></div></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll('input[data-k]').forEach(el => el.onchange = () => { S.checked[el.dataset.k] = el.checked; save(); render(); });
+  app.querySelector('#extras').oninput = e => { S.extras = e.target.value; save(); };
+  app.querySelector('#print').onclick = () => window.print();
+  app.querySelector('#uncheck').onclick = () => { S.checked = {}; save(); render(); };
+  const go = app.querySelector('#goqty'); if (go) go.onclick = e => { e.preventDefault(); setTab('qty'); };
+  app.querySelector('#copy').onclick = async () => {
+    const t = listText(items);
+    try { await navigator.clipboard.writeText(t); }
+    catch(_) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    toast('Llista copiada al porta-retalls');
+  };
+}
+
+/* ============================== QUANTITATS ============================== */
+function renderQty(){
+  const used = {};
+  ALL.forEach(d => [...(d.ing||[]), ...(d.arnau||[]), ...(d.aleix||[])].forEach(i => {
+    if (i[1] != null) return;
+    const where = d.meal === 'dinar' || d.meal === 'sopar' ? `${DAB[d.day]} ${d.meal} m${d.menu}` : `${d.meal} (${d.src})`;
+    (used[i[0]] ||= new Set()).add(where);
+  }));
+  let h = `<div class="card"><h2>Quantitats que els PDF no indiquen</h2>
+    <p class="muted small" style="margin:6px 0 16px">Indica quant en cal <b>per ració</b> (una persona, un àpat). Mentre estigui buit, a la llista surt com "N racions". Es guarda en aquest navegador.</p>
+    <table class="t"><tr><th>Producte</th><th>Per ració</th><th>Unitat</th><th>On surt</th></tr>`;
+  pendingNames().forEach(n => {
+    const ps = S.perServing[n] || {q:'', u:'g'};
+    h += `<tr><td><b>${esc(n)}</b></td><td><input type="number" min="0" step="any" data-n="${esc(n)}" data-f="q" value="${ps.q}" placeholder="—"></td>
+      <td><select data-n="${esc(n)}" data-f="u">${['g','ml','u','peça','grapat','got'].map(u => `<option ${u === ps.u ? 'selected' : ''}>${u}</option>`).join('')}</select></td>
+      <td class="muted small">${esc([...(used[n] || ['cafès del dia'])].join(', '))}</td></tr>`;
+  });
+  app.innerHTML = h + `</table></div>`;
+  app.querySelectorAll('[data-n]').forEach(el => el.onchange = () => {
+    const n = el.dataset.n; const ps = S.perServing[n] || (S.perServing[n] = {q:'', u:'g'});
+    ps[el.dataset.f] = el.dataset.f === 'q' ? (el.value === '' ? '' : parseFloat(el.value)) : el.value; save();
+  });
+}
+
+/* ============================== PLATS ============================== */
+function renderDishes(){
+  const show = (d, p, sport) => ingredientsFor(d, p, sport).filter(i => i.n !== AOVE[0]).map(i => esc(i.n) + (i.q != null ? ' <b>' + fmt(i.q, i.u) + '</b>' : '')).join(', ');
+  let h = `<div class="card"><h2>Plats dels PDF</h2><p class="muted small" style="margin:6px 0 0">A cada dinar i sopar s'afegeixen 20 g d'AOVE per persona.
+    <br>* Proteïna sense quantitat al PDF: 120 g (regla general). † Quantitat amb esport deduïda del factor del menú 1.
+    <br>Menú 1: Arnau sense esport = quantitats de l'Aleix. Menú 2: Arnau amb esport = factor del menú 1 (80→100 g, 300→400 g, 120→150 g de pa, 2→3 wraps).</p></div>`;
+  const block = (title, m, list, sub) => {
+    h += `<div class="card"><div class="sec-title" style="--mc:var(--m-${m})"><span class="dot"></span><h2>${title}</h2></div><div class="dishgrid">`;
+    list.forEach(d => {
+      const marks = (d.ing || []).map(i => i[3]).filter(Boolean).join('');
+      h += `<div class="dish" style="--mc:var(--m-${m})">${sub(d) ? `<div class="src">${sub(d)}</div>` : ''}<b>${esc(d.title)} ${marks}</b>
+        <div class="p"><span class="tag aleix">Aleix</span><span>${show(d,'aleix')}</span></div>
+        ${m === 'dinar' || m === 'sopar'
+          ? `<div class="p"><span class="tag arnau">Arnau</span><span>${show(d,'arnau',false)} <span class="muted">(sense esport)</span></span></div>
+             <div class="p"><span class="tag arnau">Arnau 🏃</span><span>${show(d,'arnau',true)} <span class="muted">(amb esport)</span></span></div>`
+          : `<div class="p"><span class="tag arnau">Arnau</span><span>${show(d,'arnau')}</span></div>`}</div>`;
+    });
+    h += `</div></div>`;
+  };
+  block('Esmorzars', 'esmorzar', SNACKS.filter(s => s.meal === 'esmorzar'), d => 'Al PDF: ' + d.src);
+  block('Dinars', 'dinar', DISHES.filter(d => d.meal === 'dinar'), () => '');
+  block('Berenars', 'berenar', SNACKS.filter(s => s.meal === 'berenar'), d => 'Al PDF: ' + d.src);
+  block('Sopars', 'sopar', DISHES.filter(d => d.meal === 'sopar'), () => '');
+  app.innerHTML = h;
+}
+
+/* ============================== PDF DEL MENÚ ============================== */
+function cell(sel, person, sport, extra){
+  const it = byId(sel.dish);
+  if (!sel[person]) return `<td class="off">No menja a casa</td>`;
+  if (!it) return `<td class="off">Sense àpat planificat</td>`;
+  const main = it.meal === 'dinar' || it.meal === 'sopar';
+  const title = (it.pt && it.pt[person]) || it.title;
+  const qs = main ? ingredientsFor(it, person, sport).filter(i => i.q != null).map(i => fmt(i.q, i.u) + ' ' + i.n.toLowerCase()) : [];
+  return `<td>${main ? `<b>${esc(title)}</b>` : esc(title)}${qs.length ? `<div class="qq">${esc(qs.join(' · '))}</div>` : ''}${extra || ''}</td>`;
+}
+function printMenu(person){
+  let h = '';
+  S.weeks.forEach((w, wi) => {
+    const sport = person === 'arnau' && w.sport;
+    const sub = person === 'arnau' ? ` · ${w.sport ? 'setmana amb esport' : 'setmana sense esport'}` : '';
+    const row = (m, label, cells) => `<tr><th class="rh" style="background:var(--m-${m})">${label}</th>${cells}</tr>`;
+    h += `<div class="pm-page" style="--pc:var(--${person})"><div class="pm-top"><div class="nm">${FULLNAMES[person]} · Pla d'alimentació</div><div class="wk"><b>Setmana ${wi+1}</b><br>${dateLabel(wi,0)} – ${dateLabel(wi,6)}${sub}</div></div>
+      <table class="pm"><thead><tr><th style="width:70px;background:transparent"></th>${DAYS.map((d,di) => `<th>${d}<br><span>${dateLabel(wi,di)}</span></th>`).join('')}</tr></thead><tbody>`;
+    h += row('esmorzar', 'Esmorzar', DAYS.map(() => `<td>${CAFE[person]}</td>`).join(''));
+    h += row('esmorzar', 'Mig matí', w.days.map(d => cell(d.esmorzar, person, sport, '').replace(/^<td>/, person === 'arnau' && d.esmorzar.arnau && byId(d.esmorzar.dish) ? `<td>${CAFE.arnau}<br>` : '<td>')).join(''));
+    h += row('dinar', 'Dinar', w.days.map(d => cell(d.dinar, person, sport, `<div class="post">Postres: ${POSTRE[person]}</div>`)).join(''));
+    h += row('berenar', 'Berenar', w.days.map(d => cell(d.berenar, person, sport)).join(''));
+    h += row('sopar', 'Sopar', w.days.map(d => cell(d.sopar, person, sport)).join(''));
+    h += `</tbody></table><div class="pm-foot">A cada dinar i sopar: 20 g d'oli d'oliva verge extra.</div></div>`;
+  });
+  document.getElementById('printArea').innerHTML = h;
+  const prevTitle = document.title;
+  document.title = `Menu ${NAMES[person]} ${S.start}`;
+  document.body.classList.add('printing');
+  const done = () => { document.body.classList.remove('printing'); document.title = prevTitle; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => { window.print(); setTimeout(done, 500); }, 50);
+}
+
+/* ============================== NAVEGACIÓ ============================== */
+function setTab(t){
+  TAB = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  render(); window.scrollTo(0,0);
+}
+function render(){ ({plan:renderPlan, list:renderList, qty:renderQty, dishes:renderDishes})[TAB](); updateChrome(); }
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+render();
+</script>
+</body>
+</html>
